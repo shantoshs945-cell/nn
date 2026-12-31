@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Trip Dashboard — Sri Gopi Taxi Travels</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2D5A27',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F1E2',
+        'on-success-container': '#163812',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FCEAD2',
+        'on-warning-container': '#5C3404',
+        'light-primary': '#33450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A5D23',
+        'light-on-primary-container': '#E2FAAF',
+        'light-secondary': '#8F4C29',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCB',
+        'light-on-secondary-container': '#552001',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E2E4D4',
+        'light-on-surface-variant': '#45483C',
+        'light-outline': '#76786B',
+        'light-outline-variant': '#C6C8B8',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#B8CF88',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-2xl mx-auto flex flex-col border-x border-light-outline-variant bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Driver Top Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+        </span>
+        <div>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">Driver Portal</p>
+          <p id="driver-plate" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant mt-0.5">TN 09 AB 4412</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="duty-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span id="duty-label">On Duty</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 flex flex-col gap-5">
+
+      <!-- Signed-in Driver Profile (single driver view) -->
+      <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+        <div>
+          <p class="font-title text-title-md text-light-on-surface">Ramesh Kumar</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Toyota Innova Crysta</p>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">verified</span>
+          <span>Verified Driver</span>
+        </span>
+      </section>
+
+      <!-- Today's Summary -->
+      <section class="grid grid-cols-3 gap-3">
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Assigned</p>
+          <p id="drv-assigned-count" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">0</p>
+        </div>
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Completed</p>
+          <p id="drv-completed-count" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">0</p>
+        </div>
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Trip Value</p>
+          <p id="drv-earnings" class="font-headline text-headline-md text-light-primary tabular-nums mt-0.5">₹0</p>
+        </div>
+      </section>
+
+      <!-- Assigned Trips List -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Your assigned trips</h1>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Live dispatch</span>
+        </div>
+
+        <div id="driver-trips-list" class="flex flex-col gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 flex items-center justify-between">
+      <a href="../customer-website/KaveriTravelsWebsite.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">← Customer Website</a>
+      <span class="font-label text-label-sm text-light-on-surface-variant">Dispatch Support: +91 44 2852 4910</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var BOOKINGS_KEY = 'kaveri_travels_bookings_v1';
+      var DRIVERS = {
+        'drv-1': { name: 'Ramesh Kumar', plate: 'TN 09 AB 4412' },
+        'drv-2': { name: 'Senthil Nathan', plate: 'TN 58 CD 8821' },
+        'drv-3': { name: 'Murugan V.', plate: 'TN 45 EF 1190' },
+        'drv-4': { name: 'Arun Prakash', plate: 'TN 01 GH 7734' }
+      };
+
+      var FALLBACK_BOOKINGS = [
+        { id: 'KT-4092', traveller: 'Venkatesh Iyer', phone: '+91 94441 88210', pickup: 'Thanjavur Hotel', dropoff: 'Kumbakonam Navagraha', tripType: 'Temple Circuit', date: '2026-12-31 06:00', days: 2, vehicle: 'Toyota Innova Crysta', fare: 11800, status: 'Confirmed', driverId: 'drv-1' },
+        { id: 'KT-4093', traveller: 'Deepa Balasubramanian', phone: '+91 98842 19044', pickup: 'Madurai Junction', dropoff: 'Rameswaram Temple', tripType: 'Outstation', date: '2026-12-31 08:30', days: 2, vehicle: 'Maruti Dzire', fare: 7800, status: 'En Route', driverId: 'drv-2' },
+        { id: 'KT-4095', traveller: 'Pradeep Menon', phone: '+91 98450 72118', pickup: 'Chennai Central', dropoff: 'Tirupati Alipiri', tripType: 'Temple Circuit', date: '2026-12-30 05:00', days: 1, vehicle: 'Maruti Dzire', fare: 4600, status: 'Completed', driverId: 'drv-4' }
+      ];
+
+      function loadBookings() {
+        try {
+          var raw = localStorage.getItem(BOOKINGS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return FALLBACK_BOOKINGS.slice();
+      }
+
+      function saveBookings(list) {
+        try { localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+
+      var bookings = loadBookings();
+      var currentDriverId = 'drv-1';
+      var onDuty = true;
+
+      var dutyBtn = document.getElementById('duty-toggle');
+      var dutyLabel = document.getElementById('duty-label');
+      dutyBtn.addEventListener('click', function () {
+        onDuty = !onDuty;
+        dutyLabel.textContent = onDuty ? 'On Duty' : 'Off Duty';
+        dutyBtn.className = onDuty
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm';
+      });
+
+      function renderDriverView() {
+        document.getElementById('driver-plate').textContent = DRIVERS[currentDriverId].plate;
+        var myTrips = bookings.filter(function (b) { return b.driverId === currentDriverId && b.status !== 'Cancelled'; });
+        var assignedActive = myTrips.filter(function (b) { return b.status === 'Confirmed' || b.status === 'En Route'; });
+        var completed = myTrips.filter(function (b) { return b.status === 'Completed'; });
+        var totalVal = myTrips.reduce(function (s, b) { return s + (Number(b.fare) || 0); }, 0);
+
+        document.getElementById('drv-assigned-count').textContent = assignedActive.length;
+        document.getElementById('drv-completed-count').textContent = completed.length;
+        document.getElementById('drv-earnings').textContent = '₹' + totalVal.toLocaleString('en-IN');
+
+        var listEl = document.getElementById('driver-trips-list');
+        listEl.innerHTML = '';
+
+        if (myTrips.length === 0) {
+          listEl.innerHTML =
+            '<div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center flex flex-col gap-2">' +
+              '<span class="material-symbols-outlined text-headline-md text-light-on-surface-variant mx-auto" aria-hidden="true">directions_car</span>' +
+              '<p class="font-title text-title-md text-light-on-surface">No trips assigned yet</p>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant">New trips assigned to you will appear here automatically.</p>' +
+            '</div>';
+          return;
+        }
+
+        myTrips.forEach(function (t) {
+          var badgeCls = t.status === 'Completed'
+            ? 'bg-success-container text-on-success-container'
+            : (t.status === 'En Route' ? 'bg-light-primary text-light-on-primary' : 'bg-warning-container text-on-warning-container');
+
+          var actionBtn = '';
+          if (t.status === 'Confirmed') {
+            actionBtn = '<button type="button" data-trip-id="' + t.id + '" data-next-status="En Route" class="trip-action-btn w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Start trip</button>';
+          } else if (t.status === 'En Route') {
+            actionBtn = '<button type="button" data-trip-id="' + t.id + '" data-next-status="Completed" class="trip-action-btn w-full py-2.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-primary">Mark trip completed</button>';
+          }
+
+          var card = document.createElement('article');
+          card.className = 'rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3';
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + t.id + ' · ' + t.date + '</span>' +
+              '<span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ' + badgeCls + '">' + t.status + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<h2 class="font-title text-title-lg text-light-on-surface">' + t.pickup + ' → ' + t.dropoff + '</h2>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant mt-0.5">' + t.traveller + ' · <span class="tabular-nums">' + t.phone + '</span></p>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">' +
+              '<span class="font-label text-label-sm text-light-on-surface-variant">' + t.vehicle + '</span>' +
+              '<span class="font-mono text-mono-md text-light-primary tabular-nums">₹' + Number(t.fare).toLocaleString('en-IN') + '</span>' +
+            '</div>' +
+            actionBtn;
+          listEl.appendChild(card);
+        });
+
+        document.querySelectorAll('.trip-action-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-trip-id');
+            var next = btn.getAttribute('data-next-status');
+            bookings = bookings.map(function (b) {
+              if (b.id === id) b.status = next;
+              return b;
+            });
+            saveBookings(bookings);
+            renderDriverView();
+          });
+        });
+      }
+
+      renderDriverView();
+    })();
+  </script>
+
+
+</body></html>
