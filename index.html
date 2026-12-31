@@ -134,6 +134,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .intro-logo {
       width: min(72vw, 15rem);
       height: min(72vw, 15rem);
+      border: 1px solid #c6c8b8;
+      border-radius: 50%;
+      background: #fff;
       object-fit: contain;
       opacity: 0;
       animation: intro-logo-in 750ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms forwards;
@@ -252,7 +255,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="px-4 min-h-16 py-1 flex items-center justify-between gap-2">
         <a href="#top" class="flex min-w-0 items-center gap-2">
-          <img src="assests/IMG-20261229-WA0002.jpg" alt="" class="w-14 h-14 shrink-0 object-contain">
+          <img src="assests/IMG-20261229-WA0002.jpg" alt="" class="w-14 h-14 shrink-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest object-contain">
           <div class="min-w-0 flex flex-col">
             <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">Sri Gopi Taxi Travels</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">All Andhra Pradesh Network</span>
